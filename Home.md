@@ -357,59 +357,64 @@ Example:
 `local Instance2 = Instance:Clone();`
 `print(Instance:Equals(Instance2)); -- prints true`
 
+***
 
-[SIZE="4"][COLOR="Orange"]Object: Destroy()[/COLOR][/SIZE]
-[QUOTE]
+`Object: Destroy()`
+
 Removes all private instance data keys and calls the __Destruct function.
-[/QUOTE]
 
-[SIZE="3"][B][COLOR="DeepSkyBlue"]11: Other Package Functions not Previously Demonstrated[/COLOR][/B][/SIZE]
+## 11: Other Package Functions not Previously Demonstrated
 
-[SIZE="4"][COLOR="Orange"]Package:ProtectEntity(class)[/COLOR][/SIZE]
-[QUOTE]
+`Package:ProtectEntity(class)`
+
 If you create a class or interface, you can mark it as protected. Protected entities cannot have functions re-assigned or modified.
-[/QUOTE]
 
-[SIZE="4"][COLOR="Orange"]Package:AddSubPackage(package)[/COLOR][/SIZE]
-[QUOTE]
-You can add a previously created package to as a sub-package to another package [I]without needing to export either of the packages[/I].
-[/QUOTE]
+***
 
-[SIZE="4"][COLOR="Orange"]Package:ForEach(func)[/COLOR][/SIZE]
-[QUOTE]
+`Package:AddSubPackage(package)`
+
+You can add a previously created package to as a sub-package to another package _without needing to export either of the packages._
+
+***
+
+`Package:ForEach(func)`
+
 @param func (function): Apply a function to all entities found inside the package
 
 Can be used to print all entity names using GetObjectType().
-[/QUOTE]
 
-[SIZE="4"][COLOR="Orange"]Package:Size()[/COLOR][/SIZE]
-[QUOTE]
+***
+
+`Package:Size()`
+
 Returns the size of the package, i.e. the total number of items found inside the package.
-[/QUOTE]
 
-[SIZE="4"][COLOR="Orange"]Package:GetName()[/COLOR][/SIZE]
-[QUOTE]
+***
+
+`Package:GetName()`
+
 Returns the name of the package.
-[/QUOTE]
 
-[SIZE="3"][B][COLOR="DeepSkyBlue"]12: Other LibObjectLua Functions not Previously Demonstrated[/COLOR][/B][/SIZE]
+## 12: Other LibObjectLua Functions not Previously Demonstrated
 
-[SIZE="4"][COLOR="Orange"]LibObjectLua:SetSilentErrors(silent)[/COLOR][/SIZE]
-[QUOTE]
+`LibObjectLua:SetSilentErrors(silent)`
+
 @param silent (boolean): LibObjectLua errors will be added to the error log if set to true, rather than being alerted in-game.
-[/QUOTE]
 
-[SIZE="4"][COLOR="Orange"]LibObjectLua:GetErrorLog()[/COLOR][/SIZE]
-[QUOTE]
+***
+
+`LibObjectLua:GetErrorLog()`
+
 Returns the error log (table), consisting of all accomulated errors triggered while LibObjectLua was set to silent mode (LibObjectLua:SetSilentErrors()).
-[/QUOTE]
 
-[SIZE="4"][COLOR="Orange"]LibObjectLua:FlushErrorLog()[/COLOR][/SIZE]
-[QUOTE]
+***
+
+`LibObjectLua:FlushErrorLog()`
+
 Empties the error log.
-[/QUOTE]
 
-[SIZE="4"][COLOR="Orange"]LibObjectLua:GetNumErrors()[/COLOR][/SIZE]
-[QUOTE]
+***
+
+`LibObjectLua:GetNumErrors()`
+
 Returns the number of errors collected.
-[/QUOTE][/FONT][/SIZE]
