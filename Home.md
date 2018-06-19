@@ -15,22 +15,34 @@ There is a Test.lua file to see other working examples of how to use the Library
 
 ## 2: Creating a Class
 
-`local LibObjectLua = LibStub:GetLibrary("LibObjectLua");`
+```
+local LibObjectLua = LibStub:GetLibrary("LibObjectLua");
+```
 
-`local MyPackage = LibObjectLua:CreatePackage("MyPackage");`
+```
+local MyPackage = LibObjectLua:CreatePackage("MyPackage");
+```
 
-`local MyClass = MyPackage:CreateClass("MyClass");`
+```
+local MyClass = MyPackage:CreateClass("MyClass");
+```
 
-`function MyClass:Print(private, message)`
-    `print(message);`
-`end`
+```
+function MyClass:Print(private, message)
+    print(message);
+end
+```
 
-`function MyClass.Static:Foo()
+```
+function MyClass.Static:Foo()
     print("This is a static (non-instance) function!");
-end`
+end
+```
 
-`local Instance = MyClass();`
-`Instance:Print("Hello, World!");`
+```
+local Instance = MyClass();
+Instance:Print("Hello, World!");
+```
 
 Line 3 creates a new package. This package is only available to the developer until they choose to export it. All entities (classes and interfaces) are created using the package object and can be found inside the package. This will be explained later.
 
@@ -46,22 +58,32 @@ You may have noticed that line 14 calls the Print method with one string argumen
 
 ## 3: Getters and Setters
 
-`local LibObjectLua = LibStub:GetLibrary("LibObjectLua");`
-`local MyPackage = LibObjectLua:CreatePackage("MyPackage");`
+```
+local LibObjectLua = LibStub:GetLibrary("LibObjectLua");
+local MyPackage = LibObjectLua:CreatePackage("MyPackage");
+```
 
-`local MyClass = MyPackage:CreateClass("MyClass");`
+```
+local MyClass = MyPackage:CreateClass("MyClass");
+```
 
-`function MyClass:GetTimeRemaining(private)`
-    `return private.timeRemaining;`
-`end`
+```
+function MyClass:GetTimeRemaining(private)
+    return private.timeRemaining;
+end
+```
 
-`function MyClass:SetTimeRemaining(private, timeRemaining)`
-    `private.timeRemaining = timeRemaining;`
-`end`
+```
+function MyClass:SetTimeRemaining(private, timeRemaining)
+    private.timeRemaining = timeRemaining;
+end
+```
 
-`local Instance = MyClass();`
-`Instance:SetTimeRemaining(60);`
-`local timeRemaining = Instance:GetTimeRemaining();`
+```
+local Instance = MyClass();
+Instance:SetTimeRemaining(60);
+local timeRemaining = Instance:GetTimeRemaining();
+```
 
 Instance private data is passed in as the first argument to any instance (non-static) function call. This data is only accessible from within the function body unless it is made explicitly accessible by the developer who created the class. This can be achieved using getter and setter functions as shown in the example
 above. An external value is passed to the setter function (SetTimeRemaining) on line 15 and can be retrieved using a getter function as shown on line 16. This technique can help to prevent outside interference against important class logic.
@@ -72,24 +94,26 @@ This feature can help enforce strict rules upon your defined classes to ensure t
 
 Using the same example from the previous section, we can improve on this by adding some strict typing rules/definitions to the SetTimeRemaining instance function:
 
-`local LibObjectLua = LibStub:GetLibrary("LibObjectLua");`
-`local MyPackage = LibObjectLua:CreatePackage("MyPackage");`
+```
+local LibObjectLua = LibStub:GetLibrary("LibObjectLua");
+local MyPackage = LibObjectLua:CreatePackage("MyPackage");
 
-`local MyClass = MyPackage:CreateClass("MyClass");`
+local MyClass = MyPackage:CreateClass("MyClass");
 
-`function MyClass:GetTimeRemaining(private)`
-    `return private.timeRemaining;`
-`end`
+function MyClass:GetTimeRemaining(private)
+    return private.timeRemaining;
+end
 
-`MyPackage:DefineParams("number");`
-`MyPackage:DefineReturns("number");`
-`function MyClass:SetTimeRemaining(private, timeRemaining)`
-    `private.timeRemaining = timeRemaining;`
-`end`
+MyPackage:DefineParams("number");
+MyPackage:DefineReturns("number");
+function MyClass:SetTimeRemaining(private, timeRemaining)
+    private.timeRemaining = timeRemaining;
+end
 
-`local Instance = MyClass();`
-`Instance:SetTimeRemaining(60);`
-`local timeRemaining = Instance:GetTimeRemaining();`
+local Instance = MyClass();
+Instance:SetTimeRemaining(60);
+local timeRemaining = Instance:GetTimeRemaining();
+```
 
 A package contains information relating to classes and function definitions, therefore declaring parameter and return value types must be done using the package object.
 
@@ -97,31 +121,34 @@ Lines 10 and 11 must be included straight before declaring the function, otherwi
 
 You can also declare that any value should be returned, as long as it is not nil:
 
-`MyPackage:DefineParams("any");`
-`MyPackage:DefineReturns("any");`
-`function MyClass:SetTimeRemaining(private, timeRemaining)`
-    `private.timeRemaining = timeRemaining;`
-`end`
+```
+MyPackage:DefineParams("any");
+MyPackage:DefineReturns("any");
+function MyClass:SetTimeRemaining(private, timeRemaining)
+    private.timeRemaining = timeRemaining;
+end
+```
 
 In this case, the return value and first argument can be a table, number, string, boolean or function, but not nil.
 
 ### 4.1: Optional Function Parameters and Return Types
 
 Additionally, you can declare optional parameter arguments and return values by adding a question mark("?") character in front of the definition type. 
-However, [I]they must be declared at the end of the declaration list[/I] after any non-optional definitions:
+However, _they must be declared at the end of the declaration list_ after any non-optional definitions:
 
-[highlight="Lua"]
+```
 MyPackage:DefineParams("string", "number", "?table");
 MyPackage:DefineReturns("any", "function", "?boolean");
-[/highlight]
+```
 
-[SIZE="3"][B][COLOR="DeepSkyBlue"]4.2: Object and Widget Names as Function Parameters and Return Types[/COLOR][/B][/SIZE]
+### 4.2: Object and Widget Names as Function Parameters and Return Types
 
-Because all objects inherit the "GetObjectType()" function from the Object class, you can also validate parameter and return values to check whether or not
-they are of a certain class type:
+Because all objects inherit the `GetObjectType()` function from the Object class, you can also validate parameter and return values to check whether or not they are of a certain class type:
 
-`MyPackage:DefineParams("Frame", "Button", "?MySlider");`
-`MyPackage:DefineReturns("IHandler", "MyClass", "?SomeWidget");`
+```
+MyPackage:DefineParams("Frame", "Button", "?MySlider");
+MyPackage:DefineReturns("IHandler", "MyClass", "?SomeWidget");
+```
 
 ## 5: Exporting a Package
 
@@ -129,132 +156,144 @@ Entities (such as classes and interfaces) do not need to be exported. These are 
 
 You can export in 2 ways. Using the libraries Export function directly, or when creating the package by supplying the namespace as the 2nd argument instead:
 
-`local LibObjectLua = LibStub:GetLibrary("LibObjectLua");`
-`local MyPackage = LibObjectLua:CreatePackage("MyPackage");`
-`LibObjectLua:Export(MyPackage, "RootPackage.AnotherPackage");`
+```
+local LibObjectLua = LibStub:GetLibrary("LibObjectLua");
+local MyPackage = LibObjectLua:CreatePackage("MyPackage");
+LibObjectLua:Export(MyPackage, "RootPackage.AnotherPackage");
 
-`local LibObjectLua = LibStub:GetLibrary("LibObjectLua");`
-`local MyPackage = LibObjectLua:CreatePackage("MyPackage", "RootPackage.AnotherPackage");`
+local LibObjectLua = LibStub:GetLibrary("LibObjectLua");
+local MyPackage = LibObjectLua:CreatePackage("MyPackage", "RootPackage.AnotherPackage");
+```
 
-In this example, both "RootPackage" and "AnotherPackage" are other packages, where "AnotherPackage" is a sub-package of "RootPackage". Both of these packages do _not_ have to be explicitly created using the CreatePackage function; instead, these are both created during the exporting process.
-"MyPackage" is now a sub-package of "AnotherPackage".
+In this example, both `RootPackage` and `AnotherPackage` are other packages, where `AnotherPackage` is a sub-package of `RootPackage`. Both of these packages do _not_ have to be explicitly created using the CreatePackage function; instead, these are both created during the exporting process. `MyPackage` is now a sub-package of `AnotherPackage`.
 
-If a developer wanted to create a class that inherits "MyParent" from another file where no reference to "MyParent" exists, they would either need to supply the full namespace:
+If a developer wanted to create a class that inherits `MyParent` from another file where no reference to `MyParent` exists, they would either need to supply the full namespace:
 
-`local MyChild = MyPackage:CreateClass("MyChild", "MyPackage.MyClasses.MyParent");`
+```
+local MyChild = MyPackage:CreateClass("MyChild", "MyPackage.MyClasses.MyParent");
+```
 
 Or, import it first using the full namespace and then including the parent class directly to the 2nd argument:
 
-`local MyParent = LibObjectLua:Import("MyPackage.MyClasses.MyParent");`
-`local MyChild = MyPackage:CreateClass("MyChild", MyParent);`
+```
+local MyParent = LibObjectLua:Import("MyPackage.MyClasses.MyParent");
+local MyChild = MyPackage:CreateClass("MyChild", MyParent);
+```
 
 ## 6: Importing Packages or Entities
 
 Unlike the Export function, the Import function can import not just another package with a valid namespace (a package that has previously been exported will have been assigned a namespace), but it can also import a single entity (a class or interface).
 
-`-- File 1:`
-`local LibObjectLua = LibStub:GetLibrary("LibObjectLua");`
-`local MyPackage = LibObjectLua:CreatePackage("MyPackage");`
-`LibObjectLua:Export(MyPackage, "MyAddOn.Widgets");`
+```
+-- File 1:
+local LibObjectLua = LibStub:GetLibrary("LibObjectLua");
+local MyPackage = LibObjectLua:CreatePackage("MyPackage");
+LibObjectLua:Export(MyPackage, "MyAddOn.Widgets");
 
-`local CheckButton = MyPackage:CreateClass("CheckButton");`
-`local Button = MyPackage:CreateClass("Button");`
-`local Slider = MyPackage:CreateClass("Slider");`
-`local TextArea = MyPackage:CreateClass("TextArea");`
-`local FontString = MyPackage:CreateClass("FontString");`
-`local Animator = MyPackage:CreateClass("Animator");`
+local CheckButton = MyPackage:CreateClass("CheckButton");
+local Button = MyPackage:CreateClass("Button");
+local Slider = MyPackage:CreateClass("Slider");
+local TextArea = MyPackage:CreateClass("TextArea");
+local FontString = MyPackage:CreateClass("FontString");
+local Animator = MyPackage:CreateClass("Animator");
 
-`-- File 2:`
-`local CheckButton = LibObjectLua:Import("MyAddOn.Widgets.MyPackage.CheckButton");`
+-- File 2:
+local CheckButton = LibObjectLua:Import("MyAddOn.Widgets.MyPackage.CheckButton");
 
-`local WidgetsPackage =  LibObjectLua:Import("MyAddOn.Widgets.MyPackage");`
-`local Button = WidgetsPackage:Get("Button");`
-`local Slider = WidgetsPackage:Get("Slider");`
-`local TextArea = WidgetsPackage:Get("TextArea");`
-`local FontString = WidgetsPackage:Get("FontString");`
-`local Animator = WidgetsPackage:Get("Animator");`
+local WidgetsPackage =  LibObjectLua:Import("MyAddOn.Widgets.MyPackage");
+local Button = WidgetsPackage:Get("Button");
+local Slider = WidgetsPackage:Get("Slider")'
+local TextArea = WidgetsPackage:Get("TextArea");
+local FontString = WidgetsPackage:Get("FontString");
+local Animator = WidgetsPackage:Get("Animator");
+```
 
-Line 14 shows how you can import just one entity. 
-Lines 16 - 21 show how you can import an entire package and then use the Package's Get function to retrieve individual entities. You can also create new entities to be added to the package that you have imported.
+Line 14 shows how you can import just one entity. Lines 16 - 21 show how you can import an entire package and then use the Package's Get function to retrieve individual entities. You can also create new entities to be added to the package that you have imported.
 
 ## 7: Creating an Interface
 
 Interfaces can be a great way of specifying rules/patterns for a system. Interfaces cannot inherit or implement other entities. "MyPackage:CreateInterface()", therefore, only takes one argument: the interfaces name. Interfaces, like classes, can be both exported and imported.
 
-`local LibObjectLua = LibStub:GetLibrary("LibObjectLua");`
-`local MyPackage = LibObjectLua:CreatePackage("MyPackage");`
+```
+local LibObjectLua = LibStub:GetLibrary("LibObjectLua");
+local MyPackage = LibObjectLua:CreatePackage("MyPackage");
 
-`local IEventHandler = MyPackage:CreateInterface("IEventHandler");`
+local IEventHandler = MyPackage:CreateInterface("IEventHandler");
 
-`MyPackage:DefineParams("string", "function");`
-`MyPackage:DefineReturns("boolean");`
-`function IEventHandler:Register(eventName, func) end`
+MyPackage:DefineParams("string", "function");
+MyPackage:DefineReturns("boolean");
+function IEventHandler:Register(eventName, func) end
 
-`function IEventHandler:Execute() end`
+function IEventHandler:Execute() end
 
-`local Frame = MyPackage:CreateClass("Frame", nil, IEventHandler);`
+local Frame = MyPackage:CreateClass("Frame", nil, IEventHandler);
 
-`MyPackage:Implements("Register");`
-`function Frame:Register(private, eventName, func)`
-    `-- do stuff`
-    `return true;`
-`end`
+MyPackage:Implements("Register");
+function Frame:Register(private, eventName, func)
+    -- do stuff
+    return true;
+end
 
-`MyPackage:Implements("Execute");`
-`function Frame:Execute(private)`
-    `-- do stuff`
-`end`
+MyPackage:Implements("Execute");
+function Frame:Execute(private)
+    -- do stuff
+end
 
-`local myFrame = Frame();`
+local myFrame = Frame();
 
-`myFrame:Register("PLAYER_ENTERING_WORLD", function() `
-    `print("Hello, World!") `
-`end);`
+myFrame:Register("PLAYER_ENTERING_WORLD", function()
+    print("Hello, World!");
+end);
+```
 
-Lines 8 and 10 show 2 interface functions being created. Interface functions do not, and should not, have any function body code used for implementation.
-Instead, classes that are declared as "implementing the interface" must supply the function's implementation.
+Lines 8 and 10 show 2 interface functions being created. Interface functions do not, and should not, have any function body code used for implementation. Instead, classes that are declared as "implementing the interface" must supply the function's implementation.
 
-Lines 14 and 20 show how to declare that you're implementing an interface function using "MyPackage:Implements('functionName')". Just like defining strict typing rules for parameter argument and return value types, this must be included straight before defining the function. Defining the parameter argument and return value types yourself is not needed as the interface function definitions will be used instead. 
+Lines 14 and 20 show how to declare that you're implementing an interface function using 
+ MyPackage:Implements('functionName')`. Just like defining strict typing rules for parameter argument and return value types, this must be included straight before defining the function. Defining the parameter argument and return value types yourself is not needed as the interface function definitions will be used instead. 
 
 All functions must be implemented for each interface attached to the class. You cannot implement from 2 or more interfaces that share the same function name as this would cause a clash.
 
 You can implement many interfaces, but only inherit from one parent class:
 
-`local MyClass = MyPackage:CreateClass("MyClass", MyParent, IInterface1, IInterface2, IInterface3);`
+```
+local MyClass = MyPackage:CreateClass("MyClass", MyParent, IInterface1, IInterface2, IInterface3);
+```
 
 ## 8: Constructors and Destructors
 
 A class can be assigned a constructor and a destructor. A constructor is a function that is called when an instance is first created from that class. A destructor is called either by the garbage collector if the reference for an instance ceases to exist, or by explicitly calling "Destroy()" on the instance.
 
-`local LibObjectLua = LibStub:GetLibrary("LibObjectLua");`
-`local MyPackage = LibObjectLua:CreatePackage("MyPackage");`
+```
+local LibObjectLua = LibStub:GetLibrary("LibObjectLua");
+local MyPackage = LibObjectLua:CreatePackage("MyPackage");
 
-`local Parent = MyPackage:CreateClass("Parent"); `
+local Parent = MyPackage:CreateClass("Parent"); 
 
-`function Parent:Talk(private)`
-    `print(private.Dialog);`
-`end`
+function Parent:Talk(private)
+    print(private.Dialog);
+end
 
-`function Parent:__Construct(private)`
-    `private.Dialog = "I am a parent.";`
-`end`
+function Parent:__Construct(private)
+    private.Dialog = "I am a parent.";
+end
 
-`local Child = MyPackage:CreateClass("Child", Parent);`
+local Child = MyPackage:CreateClass("Child", Parent);
 
-`function Child:__Construct(private)`
-    `private.Dialog = "I am a child!";`
-`end`
+function Child:__Construct(private)
+    private.Dialog = "I am a child!";
+end
 
-`function Child:__Destruct(private)`
-    `private.Dialog = nil;`
-    `print("Child object Destroyed!");`
-`end`
+function Child:__Destruct(private)
+    private.Dialog = nil;
+    print("Child object Destroyed!");
+end
 
-`local child = Child();`
+local child = Child();
 
-`child:Talk(); -- prints "I am a child!"`
+child:Talk(); -- prints "I am a child!"
 
-`child:Destroy(); -- prints "Child object Destroyed!"`
+child:Destroy(); -- prints "Child object Destroyed!"
+```
 
 The private instance data from the child object is passed to the parent function. This is why line 27 prints "I am a child!" and not "I am a parent.". __Construct and __Destruct do not need to be manually called. They are implicitly called by LibObjectLua when required.
 
@@ -262,41 +301,43 @@ The private instance data from the child object is passed to the parent function
 
 An important Object function is "Parent()". Using parent on an instance object, whose class has a parent class, will cause the parent function to be executed instead. This means that if a child and a parent class both have implementations of the same function (where both functions have the same key/name), the parent function will be called _and_ the private data sent to the function will be the original, child object.
 
-`local LibObjectLua = LibStub:GetLibrary("LibObjectLua");`
-`local MyPackage = LibObjectLua:CreatePackage("MyPackage");`
+```
+local LibObjectLua = LibStub:GetLibrary("LibObjectLua");
+local MyPackage = LibObjectLua:CreatePackage("MyPackage");
 
-`local SuperParent = MyPackage:CreateClass("SuperParent");`
-`local Parent = MyPackage:CreateClass("Parent", SuperParent);`
-`local Child = MyPackage:CreateClass("Child", Parent);`
-`local SuperChild = MyPackage:CreateClass("SuperChild", Child);`
+local SuperParent = MyPackage:CreateClass("SuperParent");
+local Parent = MyPackage:CreateClass("Parent", SuperParent);
+local Child = MyPackage:CreateClass("Child", Parent);
+local SuperChild = MyPackage:CreateClass("SuperChild", Child);
 
-`function SuperParent:Print(data)`
-    `print(data.origin == "SuperChild");`
-    `return "This is SuperParent!";`
-`end`
+function SuperParent:Print(data)
+    print(data.origin == "SuperChild");
+    return "This is SuperParent!";
+end
 
-`function Parent:Print(data)`
-    `return "This is Parent!";`
-`end`
+function Parent:Print(data)
+    return "This is Parent!";
+end
 
-`function Child:Print(data)`
-    `return "This is Child!";`
-`end`
+function Child:Print(data)
+    return "This is Child!";
+end
 
-`function SuperChild:Print(data)`
-    `return "This is SuperChild!";`
-`end`
+function SuperChild:Print(data)
+    return "This is SuperChild!";
+end
 
-`function SuperChild:__Construct(data)`
-    `data.origin = "SuperChild";`
-`end`
+function SuperChild:__Construct(data)
+    data.origin = "SuperChild";
+end
 
-`local instance = SuperChild();`
+local instance = SuperChild();
 
-`assert(instance:Print() == "This is SuperChild!");`
-`assert(instance:Parent():Print() == "This is Child!");`
-`assert(instance:Parent():Parent():Print() == "This is Parent!");`
-`assert(instance:Parent():Parent():Parent():Print() == "This is SuperParent!");`
+assert(instance:Print() == "This is SuperChild!");
+assert(instance:Parent():Print() == "This is Child!");
+assert(instance:Parent():Parent():Print() == "This is Parent!");
+assert(instance:Parent():Parent():Parent():Print() == "This is SuperParent!");
+```
 
 Line 10 will print "SuperChild", because line 35 passes the private instance data belonging to the SuperChild instance object, through the chain of "Parent()" calls, to the SuperParent class.
 
@@ -316,7 +357,7 @@ Returns the class name (string).
 
 `Object:IsObjectType(objectName)`
 
-@param objectName (string): The class or interface name.
+**@param** objectName (string): The class or interface name.
 
 Returns a boolean value indicating if the instance type is directly, or indirectly, the same type as the objectName supplied. If the class of the instance inherits from a parent (or a parent's parent, etc...), or implements an interface whose name is equal to the objectName argument, then the instance is said to be of that type and true will be returned.
 
@@ -330,7 +371,7 @@ Returns the parent class ready to be used with a parent function. Usually, you c
 
 `Object:Equals(other)`
 
-@param other (table): Another LibObjectLua class (or value).
+**@param** other (table): Another LibObjectLua class (or value).
 
 Returns a boolean value indicating if two instances are equal. Two classes can be equal if all private data key and value pairs match regardless of whether the instance table references are different.
 
@@ -354,8 +395,10 @@ Returns a new instance whose private data key and value pairs match the original
 
 Example:
 
-`local Instance2 = Instance:Clone();`
-`print(Instance:Equals(Instance2)); -- prints true`
+```
+local Instance2 = Instance:Clone();
+print(Instance:Equals(Instance2)); -- prints true
+```
 
 ***
 
@@ -379,7 +422,7 @@ You can add a previously created package to as a sub-package to another package 
 
 `Package:ForEach(func)`
 
-@param func (function): Apply a function to all entities found inside the package
+**@param** func (function): Apply a function to all entities found inside the package
 
 Can be used to print all entity names using GetObjectType().
 
@@ -399,13 +442,13 @@ Returns the name of the package.
 
 `LibObjectLua:SetSilentErrors(silent)`
 
-@param silent (boolean): LibObjectLua errors will be added to the error log if set to true, rather than being alerted in-game.
+**@param** silent (boolean): LibObjectLua errors will be added to the error log if set to true, rather than being alerted in-game.
 
 ***
 
 `LibObjectLua:GetErrorLog()`
 
-Returns the error log (table), consisting of all accomulated errors triggered while LibObjectLua was set to silent mode (LibObjectLua:SetSilentErrors()).
+Returns the error log (table), consisting of all accomulated errors triggered while LibObjectLua was set to silent mode (`LibObjectLua:SetSilentErrors()`).
 
 ***
 
