@@ -25,9 +25,9 @@ There is a Test.lua file to see other working examples of how to use the Library
     `print(message);`
 `end`
 
-`function MyClass.Static:Foo()`
-    `print("This is a static (non-instance) function!");`
-`end`
+`function MyClass.Static:Foo()
+    print("This is a static (non-instance) function!");
+end`
 
 `local Instance = MyClass();`
 `Instance:Print("Hello, World!");`
