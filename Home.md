@@ -390,6 +390,8 @@ print(Instance:Equals(Instance2)); -- prints true
 
 Removes all private instance data keys and calls the __Destruct function.
 
+***
+
 ## 11: Other Package Functions not Previously Demonstrated
 
 `Package:ProtectEntity(class)`
@@ -421,6 +423,8 @@ Returns the size of the package, i.e. the total number of items found inside the
 `Package:GetName()`
 
 Returns the name of the package.
+
+***
 
 ## 12: Other LibObjectLua Functions not Previously Demonstrated
 
