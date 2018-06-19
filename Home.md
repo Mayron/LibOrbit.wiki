@@ -17,29 +17,19 @@ There is a Test.lua file to see other working examples of how to use the Library
 
 ```
 local LibObjectLua = LibStub:GetLibrary("LibObjectLua");
-```
 
-```
 local MyPackage = LibObjectLua:CreatePackage("MyPackage");
-```
 
-```
 local MyClass = MyPackage:CreateClass("MyClass");
-```
 
-```
 function MyClass:Print(private, message)
     print(message);
 end
-```
 
-```
 function MyClass.Static:Foo()
     print("This is a static (non-instance) function!");
 end
-```
 
-```
 local Instance = MyClass();
 Instance:Print("Hello, World!");
 ```
@@ -61,25 +51,17 @@ You may have noticed that line 14 calls the Print method with one string argumen
 ```
 local LibObjectLua = LibStub:GetLibrary("LibObjectLua");
 local MyPackage = LibObjectLua:CreatePackage("MyPackage");
-```
 
-```
 local MyClass = MyPackage:CreateClass("MyClass");
-```
 
-```
 function MyClass:GetTimeRemaining(private)
     return private.timeRemaining;
 end
-```
 
-```
 function MyClass:SetTimeRemaining(private, timeRemaining)
     private.timeRemaining = timeRemaining;
 end
-```
 
-```
 local Instance = MyClass();
 Instance:SetTimeRemaining(60);
 local timeRemaining = Instance:GetTimeRemaining();
@@ -349,6 +331,8 @@ As previously mentioned and demonstrated, classes are either assigned a parent c
 
 Below is a list of all Object functions (without including the private instance data as the first argument):
 
+***
+
 `Object:GetObjectType()`
 
 Returns the class name (string).
@@ -424,7 +408,7 @@ You can add a previously created package to as a sub-package to another package 
 
 **@param** func (function): Apply a function to all entities found inside the package
 
-Can be used to print all entity names using GetObjectType().
+Can be used to print all entity names using `GetObjectType()`.
 
 ***
 
